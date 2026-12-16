@@ -2,7 +2,7 @@
 
 namespace ClinicFlow.Application.Common.Errors
 {
-   
+
     public static class ApplicationErrors
     {
         public static Error Unexpected =>
@@ -22,6 +22,15 @@ namespace ClinicFlow.Application.Common.Errors
 
         public static Error ClinicHasScheduledAppointments =>
             Error.Conflict("Clinic.HasScheduledAppointments", "The clinic has scheduled appointments and cannot be changed or deleted.");
+
+        public static Error CannotDeleteClinicWithHistory =>
+            Error.Conflict("Clinic.CannotDeleteWithHistory", "The clinic has appointments or sessions history and cannot be deleted.");
+
+        public static Error ClinicHasAssignedEmployees =>
+            Error.Conflict("Clinic.HasAssignedEmployees", "The clinic is assigned to one or more employees and cannot be deleted.");
+
+        public static Error ClinicSessionNotFound =>
+            Error.Notfound("ClinicSession.NotFound", "There is no open session for this clinic.");
 
         public static Error PatientNotFound =>
             Error.Notfound("Patient.NotFound", "Patient was not found.");

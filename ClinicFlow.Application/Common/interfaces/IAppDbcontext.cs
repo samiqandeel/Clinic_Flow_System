@@ -1,10 +1,9 @@
-
 using ClinicFlow.domain.Appointments;
 using ClinicFlow.domain.Clinics;
 using ClinicFlow.domain.Employee;
 using ClinicFlow.domain.Identity;
 using ClinicFlow.domain.Patiants;
-using System.Data.Entity;
+using Microsoft.EntityFrameworkCore;
 
 namespace ClinicFlow.Application.Common.interfaces
 {
@@ -15,6 +14,7 @@ namespace ClinicFlow.Application.Common.interfaces
         public DbSet<Clinic> Clinics { get; }
         public DbSet<Employee> Employees { get; }
         public DbSet<RefreshToken> RefreshTokens { get; }
+        public DbSet<ClinicSession> ClinicSessions { get; }
 
         Task<int> SaveChangesAsync(CancellationToken cancellationToken);
     }
