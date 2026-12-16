@@ -70,5 +70,8 @@ namespace ClinicFlow.Application.Common.Errors
 
         public static Error RefreshTokenRevoked =>
             Error.Autherization("RefreshToken.Revoked", "Refresh token has been revoked.");
+
+        public static Error CannotDeletePatientWithAppointments =>
+            Error.Conflict("Patient.CannotDeleteWithAppointments", "The patient has scheduled appointments and cannot be deleted.");
     }
 }

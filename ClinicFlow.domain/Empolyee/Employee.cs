@@ -98,7 +98,7 @@ namespace ClinicFlow.domain.Employee
             return Result.Success;
         }
 
-        // ---------- إدارة الحساب (الدكتور هو اللي بيعملها) ----------
+        // (إدارة الحساب (الدكتور هو اللي بيعملها) 
 
         public Result<Updated> Deactivate()
         {

@@ -17,3 +17,4 @@ C:\Users\Sami\Desktop\ClinicFlow-updated_1\ClinicFlow-main\ClinicFlow.Infrastruc
 C:\Users\Sami\Desktop\ClinicFlow-updated_1\ClinicFlow-main\ClinicFlow.Infrastructure\obj\Debug\net10.0\ref\ClinicFlow.Infrastructure.dll
 C:\Users\Sami\Desktop\ClinicFlow-updated_1\ClinicFlow-main\ClinicFlow.Infrastructure\bin\Debug\net10.0\ClinicFlow.Infrastructure.runtimeconfig.json
 C:\Users\Sami\Desktop\ClinicFlow-updated_1\ClinicFlow-main\ClinicFlow.Infrastructure\obj\Debug\net10.0\ClinicFlow.Infrastructure.genruntimeconfig.cache
+C:\Users\Sami\Desktop\ClinicFlow-updated_1\ClinicFlow-main\ClinicFlow.Infrastructure\obj\Debug\net10.0\ClinicFlow.Infrastructure.sourcelink.json

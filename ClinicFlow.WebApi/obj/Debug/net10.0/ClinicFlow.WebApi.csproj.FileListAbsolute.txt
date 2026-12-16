@@ -74,3 +74,4 @@ C:\Users\Sami\Desktop\ClinicFlow-updated_1\ClinicFlow-main\ClinicFlow.WebApi\bin
 C:\Users\Sami\Desktop\ClinicFlow-updated_1\ClinicFlow-main\ClinicFlow.WebApi\bin\Debug\net10.0\Microsoft.Extensions.Options.dll
 C:\Users\Sami\Desktop\ClinicFlow-updated_1\ClinicFlow-main\ClinicFlow.WebApi\bin\Debug\net10.0\Microsoft.Extensions.Primitives.dll
 C:\Users\Sami\Desktop\ClinicFlow-updated_1\ClinicFlow-main\ClinicFlow.WebApi\bin\Debug\net10.0\System.Diagnostics.DiagnosticSource.dll
+C:\Users\Sami\Desktop\ClinicFlow-updated_1\ClinicFlow-main\ClinicFlow.WebApi\obj\Debug\net10.0\ClinicFlow.WebApi.sourcelink.json

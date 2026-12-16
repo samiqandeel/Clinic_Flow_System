@@ -15,3 +15,4 @@ C:\Users\Sami\Desktop\ClinicFlow-updated_1\ClinicFlow-main\ClinicFlow.Applicatio
 C:\Users\Sami\Desktop\ClinicFlow-updated_1\ClinicFlow-main\ClinicFlow.Application\obj\Debug\net10.0\ref\ClinicFlow.Application.dll
 C:\Users\Sami\Desktop\ClinicFlow-updated_1\ClinicFlow-main\ClinicFlow.Application\bin\Debug\net10.0\ClinicFlow.Application.runtimeconfig.json
 C:\Users\Sami\Desktop\ClinicFlow-updated_1\ClinicFlow-main\ClinicFlow.Application\obj\Debug\net10.0\ClinicFlow.Application.genruntimeconfig.cache
+C:\Users\Sami\Desktop\ClinicFlow-updated_1\ClinicFlow-main\ClinicFlow.Application\obj\Debug\net10.0\ClinicFlow.Application.sourcelink.json
