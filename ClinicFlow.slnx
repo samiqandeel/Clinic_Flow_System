@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".gitignore" />
+    <File Path="ReadME.md" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="ClinicFlow.Application/ClinicFlow.Application.csproj" />
+    <Project Path="ClinicFlow.domain/ClinicFlow.domain.csproj" />
+    <Project Path="ClinicFlow.Infrastructure/ClinicFlow.Infrastructure.csproj" />
+    <Project Path="ClinicFlow.WebApi/ClinicFlow.WebApi.csproj" />
+  </Folder>
+  <Folder Name="/tests/" />
+</Solution>

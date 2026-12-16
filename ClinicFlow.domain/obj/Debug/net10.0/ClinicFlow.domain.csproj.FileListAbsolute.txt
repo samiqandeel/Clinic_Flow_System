@@ -1,0 +1,13 @@
+C:\Users\Sami\Desktop\ClinicFlow-updated_1\ClinicFlow-main\ClinicFlow.domain\bin\Debug\net10.0\ClinicFlow.domain.deps.json
+C:\Users\Sami\Desktop\ClinicFlow-updated_1\ClinicFlow-main\ClinicFlow.domain\bin\Debug\net10.0\ClinicFlow.domain.dll
+C:\Users\Sami\Desktop\ClinicFlow-updated_1\ClinicFlow-main\ClinicFlow.domain\bin\Debug\net10.0\ClinicFlow.domain.pdb
+C:\Users\Sami\Desktop\ClinicFlow-updated_1\ClinicFlow-main\ClinicFlow.domain\obj\Debug\net10.0\ClinicFlow.domain.csproj.AssemblyReference.cache
+C:\Users\Sami\Desktop\ClinicFlow-updated_1\ClinicFlow-main\ClinicFlow.domain\obj\Debug\net10.0\ClinicFlow.domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Sami\Desktop\ClinicFlow-updated_1\ClinicFlow-main\ClinicFlow.domain\obj\Debug\net10.0\ClinicFlow.domain.AssemblyInfoInputs.cache
+C:\Users\Sami\Desktop\ClinicFlow-updated_1\ClinicFlow-main\ClinicFlow.domain\obj\Debug\net10.0\ClinicFlow.domain.AssemblyInfo.cs
+C:\Users\Sami\Desktop\ClinicFlow-updated_1\ClinicFlow-main\ClinicFlow.domain\obj\Debug\net10.0\ClinicFlow.domain.csproj.CoreCompileInputs.cache
+C:\Users\Sami\Desktop\ClinicFlow-updated_1\ClinicFlow-main\ClinicFlow.domain\obj\Debug\net10.0\ClinicFlow.domain.dll
+C:\Users\Sami\Desktop\ClinicFlow-updated_1\ClinicFlow-main\ClinicFlow.domain\obj\Debug\net10.0\refint\ClinicFlow.domain.dll
+C:\Users\Sami\Desktop\ClinicFlow-updated_1\ClinicFlow-main\ClinicFlow.domain\obj\Debug\net10.0\ClinicFlow.domain.pdb
+C:\Users\Sami\Desktop\ClinicFlow-updated_1\ClinicFlow-main\ClinicFlow.domain\obj\Debug\net10.0\ref\ClinicFlow.domain.dll
+C:\Users\Sami\Desktop\ClinicFlow-updated_1\ClinicFlow-main\ClinicFlow.domain\obj\Debug\net10.0\ClinicFl.0BD65A7F.Up2Date
