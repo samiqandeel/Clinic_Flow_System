@@ -1,14 +1,11 @@
-using System.Security.Claims;
-
 using ClinicFlow.Application.Common.Errors;
-using ClinicFlow.Application.Common.interfaces;
 using ClinicFlow.Application.Common.Interfaces;
+using ClinicFlow.Application.Common.Security;
 using ClinicFlow.domain.Common.Results;
-
 using MediatR;
-
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
+using System.Security.Claims;
 
 namespace ClinicFlow.Application.Features.Identity.Queries.RefreshTokens;
 
@@ -46,6 +43,14 @@ public class RefreshTokenQueryHandler(ILogger<RefreshTokenQueryHandler> logger, 
         {
             _logger.LogError("Get user by id error occurred: {ErrorDescription}", getUserResult.TopError.Discription);
             return getUserResult.Errors;
+        }
+
+        // §الموظف الموقوف مينفعش يجدد التوكن.
+        var activeResult = await _context.EnsureAccountIsActiveAsync(userId, ct);
+
+        if (activeResult.IsError)
+        {
+            return activeResult.Errors;
         }
 
         var refreshToken = await _context.RefreshTokens.FirstOrDefaultAsync(r => r.Token == request.RefreshToken && r.UserId == userId, ct);

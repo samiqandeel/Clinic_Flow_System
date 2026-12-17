@@ -14,4 +14,15 @@ public interface IIdentityService
     Task<Result<AppUserDto>> GetUserByIdAsync(string userId);
 
     Task<string?> GetUserNameAsync(string userId);
+
+    Task<Result<Created>> CreateUserAsync(string userId, string email, string password, string role);
+
+    // ‏للتعويض: لو حفظ الـ Employee فشل بعد ما المستخدم اتعمل.
+    Task<Result<Deleted>> DeleteUserAsync(string userId);
+
+    Task<Result<Updated>> ResetPasswordAsync(string userId, string newPassword);
+
+    // ‏الإيميلات لمجموعة مستخدمين مرة واحدة (المفتاح = userId).
+    Task<Dictionary<string, string>> GetUserEmailsAsync(IReadOnlyCollection<string> userIds);
+
 }

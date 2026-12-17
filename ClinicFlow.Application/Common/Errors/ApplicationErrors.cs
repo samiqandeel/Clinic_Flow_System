@@ -29,6 +29,9 @@ namespace ClinicFlow.Application.Common.Errors
         public static Error ClinicHasAssignedEmployees =>
             Error.Conflict("Clinic.HasAssignedEmployees", "The clinic is assigned to one or more employees and cannot be deleted.");
 
+        public static Error ClinicAlreadyHasAssistant =>
+            Error.Conflict("Clinic.AlreadyHasAssistant", "The clinic already has an active assistant.");
+
         public static Error ClinicSessionNotFound =>
             Error.Notfound("ClinicSession.NotFound", "There is no open session for this clinic.");
 

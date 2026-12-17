@@ -25,6 +25,8 @@ public class LoggingBehaviour<TRequest>(ILogger<TRequest> logger, IUser user, II
             userName = await _identityService.GetUserNameAsync(userId);
         }
 
+        object payload = request is ISensitiveRequest ? "[hidden]" : request;
+
         _logger.LogInformation(
             "Request: {Name} {@UserId} {@UserName} {@Request}", requestName, userId, userName, request);
     }

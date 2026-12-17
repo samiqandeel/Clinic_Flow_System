@@ -96,8 +96,11 @@ namespace ClinicFlow.domain.Clinics
 
             for (var i = 0; i < searchHorizonDays && result.Count < ClinicFlowConstant.UpcomingDatesShown; i++)
             {
-                if (IsWorkingDay(day) && !sessionDates.Contains(day)) result.Add(day);
-                day = day.AddDays(1);
+                if (IsWorkingDay(day) && !sessionDates.Contains(day))
+                {
+                    result.Add(day);
+                    day = day.AddDays(1);
+                }
             }
 
             return result;

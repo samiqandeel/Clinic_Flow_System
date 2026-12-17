@@ -1,3 +1,4 @@
+using ClinicFlow.Application.Common.Interfaces;
 using MediatR;
 
 using Microsoft.Extensions.Logging;
@@ -19,6 +20,8 @@ public class UnhandledExceptionBehaviour<TRequest, TResponse>(ILogger<TRequest> 
         catch (Exception ex)
         {
             var requestName = typeof(TRequest).Name;
+
+            object payload = request is ISensitiveRequest ? "[hidden]" : request;
 
             _logger.LogError(ex, "Request: Unhandled Exception for Request {Name} {@Request}", requestName, request);
 

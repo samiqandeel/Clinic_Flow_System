@@ -1,13 +1,10 @@
-using ClinicFlow.Application.Common.Interfaces;
 using ClinicFlow.Application.Features.Assistants.Dtos;
 using ClinicFlow.domain.Common.Results;
 
+using MediatR;
+
 namespace ClinicFlow.Application.Features.Assistants.Queries.GetAssistants;
 
-public sealed record GetAssistantQuery() : ICachedQuery<Result<List<AssistantDto>>>
-{
-    public string CacheKey => $"Assistants";
-    public string[] Tags => ["Assistants"];
-
-    public TimeSpan Expiration => TimeSpan.FromMinutes(10);
-}
+// ‏اتحولت لـ IRequest عادي (مش ICachedQuery): فيها فحص "الدكتور بس" جوّه الـ Handler،
+// ‏والكاش بيشتغل قبل الـ Handler فكان هيتخطى الفحص ده. وقايمة الفريق صغيرة ومش بتتطلب كاش.
+public sealed record GetAssistantQuery() : IRequest<Result<List<AssistantDto>>>;

@@ -1,5 +1,5 @@
 
-using ClinicFlow.Application.Common.interfaces;
+using ClinicFlow.Application.Common.Interfaces;
 using ClinicFlow.Application.Features.Patiants.Dtos;
 using ClinicFlow.Application.Features.Patiants.Mappers;
 using ClinicFlow.domain.Common.Results;

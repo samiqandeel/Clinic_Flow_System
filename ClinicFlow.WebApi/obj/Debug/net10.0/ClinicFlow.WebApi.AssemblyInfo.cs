@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ClinicFlow.WebApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+72b7dd1a0f3a8175350e6a29ae4883fec97c3d8d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b263052385325c7806eecca026476f931427e535")]
 [assembly: System.Reflection.AssemblyProductAttribute("ClinicFlow.WebApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ClinicFlow.WebApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
