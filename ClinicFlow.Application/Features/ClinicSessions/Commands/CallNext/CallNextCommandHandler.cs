@@ -1,5 +1,4 @@
 using ClinicFlow.Application.Common.Errors;
-using ClinicFlow.Application.Common.interfaces;
 using ClinicFlow.Application.Common.Interfaces;
 using ClinicFlow.Application.Common.Security;
 using ClinicFlow.Application.Features.ClinicSessions.Dtos;

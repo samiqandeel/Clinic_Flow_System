@@ -5,7 +5,7 @@ using ClinicFlow.domain.Identity;
 using ClinicFlow.domain.Patiants;
 using Microsoft.EntityFrameworkCore;
 
-namespace ClinicFlow.Application.Common.interfaces
+namespace ClinicFlow.Application.Common.Interfaces
 {
     public interface IAppDbcontext
     {
