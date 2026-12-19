@@ -80,7 +80,7 @@ public class BookAppointmentCommandHandler(
             }
         }
 
-        // ‏اللقطة اللي الدومين محتاجها: آخر رقم (شامل الملغي) وهل الجلسة اتفتحت.
+        // ‏ آخر رقم (شامل الملغي) وهل الجلسة اتفتحت
         var lastNumber = await _context.Appointments
             .Where(a => a.ClinicId == command.ClinicId && a.Date == command.Date)
             .MaxAsync(a => (int?)a.Number, ct) ?? 0;

@@ -5,23 +5,9 @@ using ClinicFlow.domain.Common.Results;
 namespace ClinicFlow.domain.Clinics
 {
 
-    public enum SessionState
-    {
-        Open = 0,
-        Closed = 1
-    }
-
-  
-    public enum CurrentOutcome
-    {
-        Completed = 0,  
-        NoShow = 1      
-    }
-
 
     public sealed record CallNextResult(Appointment? Called);
 
- 
     public sealed class ClinicSession : AuditableEntity
     {
         public Guid ClinicId { get; private set; }

@@ -99,8 +99,9 @@ namespace ClinicFlow.domain.Clinics
                 if (IsWorkingDay(day) && !sessionDates.Contains(day))
                 {
                     result.Add(day);
-                    day = day.AddDays(1);
                 }
+
+                day = day.AddDays(1);
             }
 
             return result;

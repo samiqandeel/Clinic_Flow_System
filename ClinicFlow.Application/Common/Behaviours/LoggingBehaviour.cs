@@ -28,6 +28,6 @@ public class LoggingBehaviour<TRequest>(ILogger<TRequest> logger, IUser user, II
         object payload = request is ISensitiveRequest ? "[hidden]" : request;
 
         _logger.LogInformation(
-            "Request: {Name} {@UserId} {@UserName} {@Request}", requestName, userId, userName, request);
+            "Request: {Name} {@UserId} {@UserName} {@Request}", requestName, userId, userName, payload);
     }
 }

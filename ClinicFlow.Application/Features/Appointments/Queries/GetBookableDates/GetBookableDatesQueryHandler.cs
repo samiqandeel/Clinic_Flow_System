@@ -43,7 +43,7 @@ public class GetBookableDatesQueryHandler(
             .Where(s => s.ClinicId == query.ClinicId && s.Date >= today)
             .Select(s => s.Date)
             .ToListAsync(ct);
-
+        // NextBookableDates => the domain logic to get the next bookable dates based on the clinic's schedule and existing sessions.
         var dates = clinic.NextBookableDates(sessionDates, _clock).ToList();
 
         // ‏آخر رقم اتحجز لكل تاريخ (شامل الملغي).
