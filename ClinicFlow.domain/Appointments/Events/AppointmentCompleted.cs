@@ -1,9 +1,6 @@
 ﻿using ClinicFlow.domain.Common;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
-namespace ClinicFlow.domain.Appointments
+namespace ClinicFlow.domain.Appointments.Events
 {
     public sealed class AppointmentCompleted : DomainEvent
     {
