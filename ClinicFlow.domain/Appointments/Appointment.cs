@@ -1,3 +1,4 @@
+using ClinicFlow.domain.Appointments.Events;
 using ClinicFlow.domain.Clinics;
 using ClinicFlow.domain.Common;
 using ClinicFlow.domain.Common.Results;
@@ -15,6 +16,8 @@ namespace ClinicFlow.domain.Appointments
         public TimeOnly EndTime { get; private set; }
         public Status Status { get; private set; } = Status.Scheduled;
         public string? Notes { get; private set; }
+        public bool ApproachingNotified { get; private set; }
+
 
         public Patiant Patient { get; private set; } = null!;
         public Clinic Clinic { get; private set; } = null!;
@@ -82,6 +85,16 @@ namespace ClinicFlow.domain.Appointments
 
             Status = Status.NoShow;
             return Result.Updated;
+        }
+
+
+
+        internal void MarkApproaching(int patientsAhead)
+        {
+            if (ApproachingNotified) return;
+
+            ApproachingNotified = true;
+            AddDomainEvent(new AppointmentApproaching(Id, patientsAhead));
         }
 
 

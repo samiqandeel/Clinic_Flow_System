@@ -1,5 +1,7 @@
 using ClinicFlow.domain.Appointments;
+using ClinicFlow.domain.Appointments.Events;
 using ClinicFlow.domain.Common;
+using ClinicFlow.domain.Common.Constants;
 using ClinicFlow.domain.Common.Results;
 
 namespace ClinicFlow.domain.Clinics
@@ -54,6 +56,8 @@ namespace ClinicFlow.domain.Clinics
                 if (finished.IsError) return finished.TopError;
             }
 
+            AddDomainEvent(new AppointmentCollectionModified());
+
             var next = day.FirstOrDefault(a => a.Status == Status.Scheduled);
             if (next is null) return new CallNextResult(null);  
 
@@ -61,6 +65,8 @@ namespace ClinicFlow.domain.Clinics
             if (started.IsError) return started.TopError;
 
             CurrentNumber = next.Number;
+            // notify patient is Before 5 patients ahead of them, and only if they haven't been notified yet (Domain Event).
+            NotifyApproaching(day);
             return new CallNextResult(next);
         }
 
@@ -97,5 +103,18 @@ namespace ClinicFlow.domain.Clinics
             all.Where(a => a.ClinicId == ClinicId && a.Date == Date)
                .OrderBy(a => a.Number)
                .ToList();
+
+        private static void NotifyApproaching(List<Appointment> day)
+        {
+            var waiting = day.Where(a => a.Status == Status.Scheduled).ToList();   // مرتبين بالرقم
+
+            for (var i = 0; i < waiting.Count; i++)
+            {
+                var ahead = i + 1;   // +1 = اللي جوّه الكشف دلوقتي
+                if (ahead > ClinicFlowConstant.NotifyWhenPatientsAhead) break;
+
+                waiting[i].MarkApproaching(ahead);
+            }
+        }
     }
 }

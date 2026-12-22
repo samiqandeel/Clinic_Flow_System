@@ -3,5 +3,5 @@
 public interface INotificationService
 {
 
-    Task SendSmsAsync(string phoneNumber, CancellationToken cancellationToken = default);
+    Task SendSmsAsync(string phoneNumber, string message, CancellationToken cancellationToken = default);
 }

@@ -18,5 +18,8 @@ namespace ClinicFlow.domain.Common.Constants
 
         // التوقيت المحلي للعيادات (بيشتغل على Windows و Linux في .NET 6+)
         public const string ClinicTimeZoneId = "Africa/Cairo";
+
+        // ---- Notifications rules ----
+        public const int NotifyWhenPatientsAhead = 5;
     }
 }
