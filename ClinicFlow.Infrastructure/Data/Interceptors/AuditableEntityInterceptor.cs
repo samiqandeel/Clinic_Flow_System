@@ -1,6 +1,6 @@
 using ClinicFlow.Application.Common.Interfaces;
 using ClinicFlow.domain.Common;
-
+using ClinicFlow.domain.Common.Constants;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.EntityFrameworkCore.Diagnostics;
@@ -41,14 +41,16 @@ public class AuditableEntityInterceptor(IUser user, TimeProvider dateTime) : Sav
             if (entry.State is EntityState.Added or EntityState.Modified || entry.HasChangedOwnedEntities())
             {
                 var utcNow = _dateTime.GetUtcNow();
+                var userId = _user.Id ?? ClinicFlowConstant.UserSystem;
+
 
                 if (entry.State == EntityState.Added)
                 {
-                    entry.Entity.CreatedBy = _user.Id;
+                    entry.Entity.CreatedBy = userId;
                     entry.Entity.CreatedAtUtc = utcNow;
                 }
 
-                entry.Entity.LastModifiedBy = _user.Id;
+                entry.Entity.LastModifiedBy = userId;
                 entry.Entity.LastModifiedUtc = utcNow;
 
                 foreach (var ownedEntry in entry.References)
@@ -57,11 +59,11 @@ public class AuditableEntityInterceptor(IUser user, TimeProvider dateTime) : Sav
                     {
                         if (ownedEntry.TargetEntry.State == EntityState.Added)
                         {
-                            ownedEntity.CreatedBy = _user.Id;
+                            ownedEntity.CreatedBy = userId;
                             ownedEntity.CreatedAtUtc = utcNow;
                         }
 
-                        ownedEntity.LastModifiedBy = _user.Id;
+                        ownedEntity.LastModifiedBy = userId;
                         ownedEntity.LastModifiedUtc = utcNow;
                     }
                 }
