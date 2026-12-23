@@ -13,9 +13,9 @@ namespace ClinicFlow.domain.Common
             : base(id)
         {
         }
-        public DateTimeOffset CreaedAtUtc { get; set; }
+        public DateTimeOffset CreatedAtUtc { get; set; }
         public string? CreatedBy { get; set; }
-        public DateTimeOffset LastModifiedAtUtc { get; set; }
+        public DateTimeOffset LastModifiedUtc { get; set; }
         public string? LastModifiedBy { get; set; }
 
 
