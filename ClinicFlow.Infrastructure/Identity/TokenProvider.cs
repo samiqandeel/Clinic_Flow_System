@@ -14,10 +14,11 @@ using Microsoft.IdentityModel.Tokens;
 
 namespace ClinicFlow.Infrastructure.Identity;
 
-public class TokenProvider(IConfiguration configuration, IAppDbcontext context) : ITokenProvider
+public class TokenProvider(IConfiguration configuration, IAppDbcontext context, TimeProvider clock) : ITokenProvider
 {
     private readonly IConfiguration _configuration = configuration;
     private readonly IAppDbcontext _context = context;
+    private readonly TimeProvider _clock = clock;
 
     public async Task<Result<TokenResponse>> GenerateJwtTokenAsync(AppUserDto user, CancellationToken ct = default)
     {
@@ -46,15 +47,23 @@ public class TokenProvider(IConfiguration configuration, IAppDbcontext context) 
         };
 
         var tokenHandler = new JwtSecurityTokenHandler();
-        var principal = tokenHandler.ValidateToken(token, tokenValidationParameters, out SecurityToken securityToken);
 
-        if (securityToken is not JwtSecurityToken jwtSecurityToken ||
-            !jwtSecurityToken.Header.Alg.Equals(SecurityAlgorithms.HmacSha256, StringComparison.InvariantCultureIgnoreCase))
+        try
         {
-            throw new SecurityTokenException("Invalid token.");
-        }
+            var principal = tokenHandler.ValidateToken(token, tokenValidationParameters, out SecurityToken securityToken);
 
-        return principal;
+            if (securityToken is not JwtSecurityToken jwtSecurityToken ||
+                !jwtSecurityToken.Header.Alg.Equals(SecurityAlgorithms.HmacSha256, StringComparison.InvariantCultureIgnoreCase))
+            {
+                return null;
+            }
+
+            return principal;
+        }
+        catch (Exception ex) when (ex is SecurityTokenException or ArgumentException)
+        {
+            return null;
+        }
     }
 
     private async Task<Result<TokenResponse>> CreateAsync(AppUserDto user, CancellationToken ct = default)
@@ -64,8 +73,10 @@ public class TokenProvider(IConfiguration configuration, IAppDbcontext context) 
         var issuer = jwtSettings["Issuer"]!;
         var audience = jwtSettings["Audience"]!;
         var key = jwtSettings["Secret"]!;
+        var Expiration = jwtSettings["TokenExpirationInMinutes"]!;
 
-        var expires = DateTime.UtcNow.AddMinutes(int.Parse(jwtSettings["TokenExpirationInMinutes"]!));
+        var now = _clock.GetUtcNow();
+        var expires = now.UtcDateTime.AddMinutes(int.Parse(Expiration));
 
         var claims = new List<Claim>
         {
@@ -86,22 +97,18 @@ public class TokenProvider(IConfiguration configuration, IAppDbcontext context) 
             Audience = audience,
             SigningCredentials = new SigningCredentials(
                 new SymmetricSecurityKey(Encoding.UTF8.GetBytes(key)),
-                SecurityAlgorithms.HmacSha256Signature),
+                SecurityAlgorithms.HmacSha256),
         };
 
         var tokenHandler = new JwtSecurityTokenHandler();
 
         var securityToken = tokenHandler.CreateToken(descriptor);
 
-        var oldRefreshTokens = await _context.RefreshTokens
-              .Where(rt => rt.UserId == user.UserId)
-              .ExecuteDeleteAsync(ct);
-
         var refreshTokenResult = RefreshToken.Create(
             Guid.NewGuid(),
             GenerateRefreshToken(),
             user.UserId,
-            DateTime.UtcNow.AddDays(7));
+            now.AddDays(7));
 
         if (refreshTokenResult.IsError)
         {
@@ -109,6 +116,11 @@ public class TokenProvider(IConfiguration configuration, IAppDbcontext context) 
         }
 
         var refreshToken = refreshTokenResult.Value;
+
+        // ‏جلسة واحدة لكل مستخدم: أي refresh token قديم بيتمسح (ده كمان بيعمل rotation وقت التجديد).
+        await _context.RefreshTokens
+            .Where(rt => rt.UserId == user.UserId)
+            .ExecuteDeleteAsync(ct);
 
         _context.RefreshTokens.Add(refreshToken);
 
