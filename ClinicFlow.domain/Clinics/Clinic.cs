@@ -2,6 +2,7 @@ using ClinicFlow.domain.Appointments;
 using ClinicFlow.domain.Common;
 using ClinicFlow.domain.Common.Constants;
 using ClinicFlow.domain.Common.Results;
+using System.Data;
 
 namespace ClinicFlow.domain.Clinics
 {
@@ -32,24 +33,24 @@ namespace ClinicFlow.domain.Clinics
         }
 
         public static Result<Clinic> Create(
-            Guid id, string? name, string? city, string? address, string? phoneNumber, IReadOnlyCollection<DayOfWeek>? workingDays)
+            Guid id, string? name, string? city, string? address, string? phoneNumber, IReadOnlyCollection<DayOfWeek>? workingDays,  ClinicRules rules)
         {
             if (id == Guid.Empty) return ClinicError.IdRequired;
             if (string.IsNullOrWhiteSpace(name)) return ClinicError.NameRequired;
             if (string.IsNullOrWhiteSpace(city)) return ClinicError.CityRequired;
             if (string.IsNullOrWhiteSpace(address)) return ClinicError.AddressRequired;
-            if (ValidateWorkingDays(workingDays) is { } error) return error;
+            if (ValidateWorkingDays(workingDays , rules.WeeklyHoliday) is { } error) return error;
 
             return new Clinic(id, name, city, address, phoneNumber, workingDays!);
         }
 
         public Result<Updated> Update(
-            string? name, string? city, string? address, string? phoneNumber, IReadOnlyCollection<DayOfWeek>? workingDays)
+            string? name, string? city, string? address, string? phoneNumber, IReadOnlyCollection<DayOfWeek>? workingDays , ClinicRules rules)
         {
             if (string.IsNullOrWhiteSpace(name)) return ClinicError.NameRequired;
             if (string.IsNullOrWhiteSpace(city)) return ClinicError.CityRequired;
             if (string.IsNullOrWhiteSpace(address)) return ClinicError.AddressRequired;
-            if (ValidateWorkingDays(workingDays) is { } error) return error;
+            if (ValidateWorkingDays(workingDays, rules.WeeklyHoliday) is { } error) return error;
 
             Name = name;
             City = city;
@@ -73,13 +74,14 @@ namespace ClinicFlow.domain.Clinics
             Guid patientId,
             DateOnly date,
             BookingContext context,
+            ClinicRules rules,  
             TimeProvider clock,
             string? notes = null)
         {
             if (!IsWorkingDay(date)) return AppointmentErrors.ClinicNotWorkingDay;
             if (context.SessionStartedForDate) return AppointmentErrors.SessionStarted;
 
-            return Appointment.Create(appointmentId, patientId, Id, date, context.LastNumberOfDay + 1, notes, clock);
+            return Appointment.Create(appointmentId, patientId, Id, date, context.LastNumberOfDay + 1, rules, notes, clock);
         }
 
         /// <summary>
@@ -107,11 +109,11 @@ namespace ClinicFlow.domain.Clinics
             return result;
         }
 
-        private static Error? ValidateWorkingDays(IReadOnlyCollection<DayOfWeek>? days)
+        private static Error? ValidateWorkingDays(IReadOnlyCollection<DayOfWeek>? days, DayOfWeek weeklyHoliday)
         {
             if (days is null || days.Count == 0) return ClinicError.WorkingDaysRequired;
             if (days.Distinct().Count() != days.Count) return ClinicError.WorkingDaysInvalid;
-            if (days.Contains(ClinicFlowConstant.WeeklyHoliday)) return ClinicError.WorkingDayIsHoliday;
+            if (days.Contains(weeklyHoliday)) return ClinicError.WorkingDayIsHoliday;
 
             return null;
         }

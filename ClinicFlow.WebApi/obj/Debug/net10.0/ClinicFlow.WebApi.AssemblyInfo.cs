@@ -11,10 +11,11 @@
 using System;
 using System.Reflection;
 
+[assembly: Microsoft.Extensions.Configuration.UserSecrets.UserSecretsIdAttribute("e708c890-5100-4e41-8758-da807fc65d7b")]
 [assembly: System.Reflection.AssemblyCompanyAttribute("ClinicFlow.WebApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+88869861860c033b062ab16342c994cd41bba6a2")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+309b06de669e15145503c91c271746c3e7aaea7b")]
 [assembly: System.Reflection.AssemblyProductAttribute("ClinicFlow.WebApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ClinicFlow.WebApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

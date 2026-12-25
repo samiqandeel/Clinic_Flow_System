@@ -3,6 +3,7 @@ using ClinicFlow.Application.Common.Interfaces;
 using ClinicFlow.Application.Common.Security;
 using ClinicFlow.Application.Features.ClinicSessions.Dtos;
 using ClinicFlow.domain.Clinics;
+using ClinicFlow.domain.Common;
 using ClinicFlow.domain.Common.Results;
 
 using MediatR;
@@ -17,7 +18,9 @@ public class CallNextCommandHandler(
     ILogger<CallNextCommandHandler> logger,
     IAppDbcontext context,
     HybridCache cache,
-    IUser user
+    IUser user,
+    ClinicRules rules
+
     )
     : IRequestHandler<CallNextCommand, Result<CallNextDto>>
 {
@@ -25,6 +28,7 @@ public class CallNextCommandHandler(
     private readonly IAppDbcontext _context = context;
     private readonly HybridCache _cache = cache;
     private readonly IUser _user = user;
+    private readonly ClinicRules _rules = rules;
 
     public async Task<Result<CallNextDto>> Handle(CallNextCommand command, CancellationToken ct)
     {
@@ -52,7 +56,7 @@ public class CallNextCommandHandler(
 
         var outcome = command.MarkCurrentAsNoShow ? CurrentOutcome.NoShow : CurrentOutcome.Completed;
 
-        var callNextResult = session.CallNext(appointments, outcome);
+        var callNextResult = session.CallNext(appointments ,_rules ,outcome);
 
         if (callNextResult.IsError)
         {

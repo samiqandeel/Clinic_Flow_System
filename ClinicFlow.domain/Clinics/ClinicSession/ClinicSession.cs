@@ -43,6 +43,7 @@ namespace ClinicFlow.domain.Clinics
 
         public Result<CallNextResult> CallNext(
             IReadOnlyCollection<Appointment> dayAppointments,
+            ClinicRules rules,
             CurrentOutcome outcome = CurrentOutcome.Completed)
         {
             if (State == SessionState.Closed) return ClinicSessionErrors.AlreadyClosed;
@@ -66,7 +67,7 @@ namespace ClinicFlow.domain.Clinics
 
             CurrentNumber = next.Number;
             // notify patient is Before 5 patients ahead of them, and only if they haven't been notified yet (Domain Event).
-            NotifyApproaching(day);
+            NotifyApproaching(day , rules.NotifyWhenPatientsAhead);
             return new CallNextResult(next);
         }
 
@@ -104,14 +105,14 @@ namespace ClinicFlow.domain.Clinics
                .OrderBy(a => a.Number)
                .ToList();
 
-        private static void NotifyApproaching(List<Appointment> day)
+        private static void NotifyApproaching(List<Appointment> day , int notifyWhenAhead)
         {
             var waiting = day.Where(a => a.Status == Status.Scheduled).ToList();   // مرتبين بالرقم
 
             for (var i = 0; i < waiting.Count; i++)
             {
                 var ahead = i + 1;   // +1 = اللي جوّه الكشف دلوقتي
-                if (ahead > ClinicFlowConstant.NotifyWhenPatientsAhead) break;
+                if (ahead > notifyWhenAhead) break;
 
                 waiting[i].MarkApproaching(ahead);
             }

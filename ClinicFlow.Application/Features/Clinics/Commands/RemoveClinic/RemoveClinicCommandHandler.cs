@@ -1,5 +1,6 @@
 using ClinicFlow.Application.Common.Errors;
 using ClinicFlow.Application.Common.Interfaces;
+using ClinicFlow.Application.Common.Security;
 using ClinicFlow.domain.Common.Results;
 
 using MediatR;
@@ -13,16 +14,26 @@ namespace ClinicFlow.Application.Features.Clinics.Commands.RemoveClinic;
 public class RemoveClinicCommandHandler(
     ILogger<RemoveClinicCommandHandler> logger,
     IAppDbcontext context,
-    HybridCache cache
+    HybridCache cache,
+    IUser user
     )
     : IRequestHandler<RemoveClinicCommand, Result<Deleted>>
 {
     private readonly ILogger<RemoveClinicCommandHandler> _logger = logger;
     private readonly IAppDbcontext _context = context;
     private readonly HybridCache _cache = cache;
+    private readonly IUser _user = user;
 
     public async Task<Result<Deleted>> Handle(RemoveClinicCommand command, CancellationToken ct)
     {
+
+        var doctorResult = await _context.EnsureCurrentUserIsDoctorAsync(_user, ct);
+
+        if (doctorResult.IsError)
+        {
+            return doctorResult.Errors;
+        }
+
         var clinic = await _context.Clinics
             .FirstOrDefaultAsync(c => c.Id == command.ClinicId, ct);
 

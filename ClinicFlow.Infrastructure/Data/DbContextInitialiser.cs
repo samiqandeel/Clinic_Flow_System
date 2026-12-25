@@ -1,4 +1,5 @@
 using ClinicFlow.domain.Clinics;
+using ClinicFlow.domain.Common;
 using ClinicFlow.domain.Employee;
 using ClinicFlow.domain.Identity;
 using ClinicFlow.Infrastructure.Identity;
@@ -13,7 +14,8 @@ namespace ClinicFlow.Infrastructure.Data;
 public class ApplicationDbContextInitialiser(
     ILogger<ApplicationDbContextInitialiser> logger,
     AppDbContext context, UserManager<AppUser> userManager,
-    RoleManager<IdentityRole> roleManager)
+    RoleManager<IdentityRole> roleManager,
+    ClinicRules rules)
 {
     private const string DefaultPassword = "Clinic@123456";
 
@@ -21,6 +23,7 @@ public class ApplicationDbContextInitialiser(
     private readonly AppDbContext _context = context;
     private readonly UserManager<AppUser> _userManager = userManager;
     private readonly RoleManager<IdentityRole> _roleManager = roleManager;
+    private readonly ClinicRules _rules = rules;
 
     public async Task InitialiseAsync()
     {
@@ -147,9 +150,9 @@ public class ApplicationDbContextInitialiser(
         {
             _context.Clinics.AddRange(
             [
-                Clinic.Create(kafrClinicId, "كفر الزيات", "كفر الزيات", "شارع الجمهورية، أمام مسجد الرحمن، الدور الثاني", null, [DayOfWeek.Saturday, DayOfWeek.Tuesday]).Value,
-                Clinic.Create(adawyClinicId, "العداوي", "العداوي", "الشارع الرئيسي، بجوار الوحدة الصحية", null, [DayOfWeek.Sunday, DayOfWeek.Thursday]).Value,
-                Clinic.Create(abyarClinicId, "أبيار", "أبيار", "شارع المحطة، فوق صيدلية الشفاء", null, [DayOfWeek.Monday, DayOfWeek.Wednesday]).Value
+                Clinic.Create(kafrClinicId, "كفر الزيات", "كفر الزيات", "شارع الجمهورية، أمام مسجد الرحمن، الدور الثاني", null, [DayOfWeek.Saturday, DayOfWeek.Tuesday], _rules).Value,
+                Clinic.Create(adawyClinicId, "العداوي", "العداوي", "الشارع الرئيسي، بجوار الوحدة الصحية", null, [DayOfWeek.Sunday, DayOfWeek.Thursday], _rules).Value,
+                Clinic.Create(abyarClinicId, "أبيار", "أبيار", "شارع المحطة، فوق صيدلية الشفاء", null, [DayOfWeek.Monday, DayOfWeek.Wednesday], _rules).Value
             ]);
         }
 

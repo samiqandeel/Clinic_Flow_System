@@ -16,13 +16,15 @@ namespace ClinicFlow.Application.Features.Appointments.Queries.GetBookableDates;
 public class GetBookableDatesQueryHandler(
     ILogger<GetBookableDatesQueryHandler> logger,
     IAppDbcontext context,
-    TimeProvider clock
+    TimeProvider clock,
+    ClinicRules rules
     )
     : IRequestHandler<GetBookableDatesQuery, Result<List<BookableDateDto>>>
 {
     private readonly ILogger<GetBookableDatesQueryHandler> _logger = logger;
     private readonly IAppDbcontext _context = context;
     private readonly TimeProvider _clock = clock;
+    private readonly ClinicRules _rules = rules;
 
     public async Task<Result<List<BookableDateDto>>> Handle(GetBookableDatesQuery query, CancellationToken ct)
     {
@@ -61,14 +63,14 @@ public class GetBookableDatesQueryHandler(
             var expectedNumber = last + 1;
 
             // ‏لو الرقم المتوقع تعدّى طاقة اليوم، الدومين بيرجّع DayIsFull.
-            var slot = AppointmentSlot.FromNumber(expectedNumber);
+            var slot = AppointmentSlot.FromNumber(expectedNumber ,_rules);
 
             result.Add(new BookableDateDto
             {
                 Date = date,
                 ExpectedNumber = expectedNumber,
                 ExpectedTime = slot.IsError ? null : slot.Value.StartTime,
-                AvailableSlots = Math.Max(0, ClinicFlowConstant.MaxAppointmentsPerDay - last),
+                AvailableSlots = Math.Max(0, _rules.MaxAppointmentsPerDay - last),
                 IsFull = slot.IsError,
             });
         }

@@ -25,6 +25,6 @@ namespace ClinicFlow.domain.Clinics
         public static Error WorkingDaysInvalid =>
      Error.Validation("Clinic.WorkingDays.Invalid", "Working days value is invalid.");
         public static Error WorkingDayIsHoliday =>
-            Error.Validation("Clinic.WorkingDays.Holiday", "Friday is a weekly holiday and cannot be a working day.");
+            Error.Validation("Clinic.WorkingDays.Holiday", "The weekly holiday cannot be a working day.");
     }
 }

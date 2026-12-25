@@ -4,6 +4,7 @@ using ClinicFlow.Application.Features.Appointments.Dtos;
 using ClinicFlow.Application.Features.Appointments.Mappers;
 using ClinicFlow.domain.Appointments;
 using ClinicFlow.domain.Clinics;
+using ClinicFlow.domain.Common;
 using ClinicFlow.domain.Common.Results;
 using ClinicFlow.domain.Patiants;
 
@@ -19,7 +20,8 @@ public class BookAppointmentCommandHandler(
     ILogger<BookAppointmentCommandHandler> logger,
     IAppDbcontext context,
     HybridCache cache,
-    TimeProvider clock
+    TimeProvider clock,
+    ClinicRules rules
     )
     : IRequestHandler<BookAppointmentCommand, Result<AppointmentDto>>
 {
@@ -27,6 +29,7 @@ public class BookAppointmentCommandHandler(
     private readonly IAppDbcontext _context = context;
     private readonly HybridCache _cache = cache;
     private readonly TimeProvider _clock = clock;
+    private readonly ClinicRules rules = rules;
 
     public async Task<Result<AppointmentDto>> Handle(BookAppointmentCommand command, CancellationToken ct)
     {
@@ -95,6 +98,7 @@ public class BookAppointmentCommandHandler(
             patient.Id,
             command.Date,
             bookingContext,
+            rules,
             _clock,
             command.Notes?.Trim());
 

@@ -38,14 +38,14 @@ namespace ClinicFlow.domain.Appointments
 
         // internal: الحجز لازم يعدّي من Clinic.BookAppointment عشان قواعد العيادة تتطبق.
         internal static Result<Appointment> Create(
-            Guid id, Guid patientId, Guid clinicId, DateOnly date, int number, string? notes, TimeProvider clock)
+            Guid id, Guid patientId, Guid clinicId, DateOnly date, int number, ClinicRules rules , string? notes, TimeProvider clock)
         {
             if (id == Guid.Empty) return AppointmentErrors.IdRequired;
             if (patientId == Guid.Empty) return AppointmentErrors.PatientIdRequired;
             if (clinicId == Guid.Empty) return AppointmentErrors.ClinicIdRequired;
             if (date < ClinicClock.Today(clock)) return AppointmentErrors.DateInPast;
 
-            var slotResult = AppointmentSlot.FromNumber(number);
+            var slotResult = AppointmentSlot.FromNumber(number , rules);
             if (slotResult.IsError) return slotResult.TopError;
 
             return new Appointment(id, patientId, clinicId, date, slotResult.Value, notes);

@@ -1,5 +1,6 @@
 using ClinicFlow.Application.Common.Errors;
 using ClinicFlow.Application.Common.Interfaces;
+using ClinicFlow.Application.Common.Security;
 using ClinicFlow.domain.Appointments;
 using ClinicFlow.domain.Common;
 using ClinicFlow.domain.Common.Results;
@@ -16,7 +17,9 @@ public class UpdateClinicCommandHandler(
     ILogger<UpdateClinicCommandHandler> logger,
     IAppDbcontext context,
     HybridCache cache,
-    TimeProvider clock
+    TimeProvider clock,
+    IUser user,
+    ClinicRules rules
     )
     : IRequestHandler<UpdateClinicCommand, Result<Updated>>
 {
@@ -24,9 +27,18 @@ public class UpdateClinicCommandHandler(
     private readonly IAppDbcontext _context = context;
     private readonly HybridCache _cache = cache;
     private readonly TimeProvider _clock = clock;
+    private readonly IUser _user = user;
+    private readonly ClinicRules _rules = rules;
 
     public async Task<Result<Updated>> Handle(UpdateClinicCommand command, CancellationToken ct)
     {
+        var doctorResult = await _context.EnsureCurrentUserIsDoctorAsync(_user, ct);
+
+        if (doctorResult.IsError)
+        {
+            return doctorResult.Errors;
+        }
+
         var clinic = await _context.Clinics
             .FirstOrDefaultAsync(c => c.Id == command.ClinicId, ct);
 
@@ -79,7 +91,8 @@ public class UpdateClinicCommandHandler(
             city,
             command.Address.Trim(),
             command.PhoneNumber?.Trim(),
-            command.WorkingDays);
+            command.WorkingDays, 
+            _rules);
 
         if (updateClinicResult.IsError)
         {
