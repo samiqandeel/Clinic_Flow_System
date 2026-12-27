@@ -64,10 +64,6 @@
             "Microsoft.EntityFrameworkCore": {
               "target": "Package",
               "version": "[10.0.16, )"
-            },
-            "Microsoft.Extensions.Caching.Hybrid": {
-              "target": "Package",
-              "version": "[11.1.0, )"
             }
           },
           "imports": [
@@ -765,6 +761,14 @@
           "framework": "net10.0",
           "targetAlias": "net10.0",
           "dependencies": {
+            "Microsoft.AspNetCore.Authentication.JwtBearer": {
+              "target": "Package",
+              "version": "[10.0.16, )"
+            },
+            "Microsoft.AspNetCore.Authorization": {
+              "target": "Package",
+              "version": "[10.0.16, )"
+            },
             "Microsoft.AspNetCore.Identity.EntityFrameworkCore": {
               "target": "Package",
               "version": "[10.0.16, )"
@@ -793,9 +797,9 @@
               "target": "Package",
               "version": "[10.0.16, )"
             },
-            "System.IdentityModel.Tokens.Jwt": {
+            "Microsoft.Extensions.Caching.Hybrid": {
               "target": "Package",
-              "version": "[8.25.0, )"
+              "version": "[10.10.0, )"
             }
           },
           "imports": [

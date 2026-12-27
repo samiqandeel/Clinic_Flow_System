@@ -48,7 +48,12 @@ namespace ClinicFlow.domain.Appointments
             var slotResult = AppointmentSlot.FromNumber(number , rules);
             if (slotResult.IsError) return slotResult.TopError;
 
-            return new Appointment(id, patientId, clinicId, date, slotResult.Value, notes);
+            var appointment = new Appointment(id, patientId, clinicId, date, slotResult.Value, notes);
+
+            // ‏بنبلّغ الشاشات المفتوحة إن فيه حجز جديد.
+            appointment.AddDomainEvent(new AppointmentCollectionModified());
+
+            return appointment;
         }
 
         public void UpdateNotes(string? notes) => Notes = notes;
@@ -76,6 +81,9 @@ namespace ClinicFlow.domain.Appointments
             if (Status != Status.Scheduled) return AppointmentErrors.NotScheduled;
 
             Status = Status.Cancelled;
+
+            AddDomainEvent(new AppointmentCollectionModified());
+
             return Result.Updated;
         }
 
