@@ -59,18 +59,25 @@ public static class DependencyInjection
         // identity service
 
         services
-       .AddIdentityCore<AppUser>(options =>
-       {
-           options.Password.RequiredLength = 6;
-           options.Password.RequireDigit = false;
-           options.Password.RequireNonAlphanumeric = false;
-           options.Password.RequireUppercase = false;
-           options.Password.RequireLowercase = false;
-           options.Password.RequiredUniqueChars = 1;
-           options.SignIn.RequireConfirmedAccount = false;
-       })
-       .AddRoles<IdentityRole>()
-       .AddEntityFrameworkStores<AppDbContext>();
+     .AddIdentityCore<AppUser>(options =>
+     {
+         options.Password.RequiredLength = 8;
+         options.Password.RequireDigit = false;
+         options.Password.RequireNonAlphanumeric = false;
+         options.Password.RequireUppercase = false;
+         options.Password.RequireLowercase = false;
+         options.Password.RequiredUniqueChars = 1;
+
+         options.User.RequireUniqueEmail = true;
+
+         options.Lockout.MaxFailedAccessAttempts = 5;
+         options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(5);
+
+         options.SignIn.RequireConfirmedAccount = false;
+     })
+     .AddRoles<IdentityRole>()
+     .AddEntityFrameworkStores<AppDbContext>()
+     .AddDefaultTokenProviders();
 
         services.AddTransient<IIdentityService, IdentityService>();
 
