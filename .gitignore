@@ -1,4 +1,43 @@
-/bin
-/obj
-/.vs
+# Build Results
+[Bb]in/
+[Oo]bj/
 
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Rider
+.idea/
+
+# Visual Studio Code
+.vscode/
+
+# NuGet
+*.nupkg
+*.snupkg
+
+# Test Results
+[Tt]est[Rr]esult*/
+[Bb]enchmark[Rr]esults/
+
+# Logs
+*.log
+
+# OS Generated Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Publish Output
+publish/
+
+# Temporary Files
+*.tmp
+*.bak
+
+# Coverage
+coverage/
+coverage.*
