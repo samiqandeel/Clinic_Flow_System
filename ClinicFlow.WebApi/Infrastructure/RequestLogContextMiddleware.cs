@@ -1,6 +1,6 @@
 using Serilog.Context;
 
-namespace MechanicShop.Api.Infrastructure;
+namespace ClinicFlow.WebApi.Infrastructure;
 
 public class RequestLogContextMiddleware(RequestDelegate next)
 {

@@ -35,8 +35,9 @@ public static class DependencyInjection
                 .AddValidation()
                 .AddIdentityInfrastructure()
                 .AddAppRateLimiting()
-                .AddAppOutputCaching()
+                //.AddAppOutputCaching()
                 .AddAppOpenTelemetry()
+                .AddConfiguredCors(configuration)
                 .AddSignalR();
 
         return services;
@@ -101,9 +102,12 @@ public static class DependencyInjection
 
     public static IServiceCollection AddControllerWithJsonConfiguration(this IServiceCollection services)
     {
-        services.AddControllers().AddJsonOptions(options => options
-            .JsonSerializerOptions
-            .DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull);
+        services.AddControllers().AddJsonOptions(options =>
+        {
+            options.JsonSerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
+
+            options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
+        });
 
         return services;
     }
@@ -120,17 +124,17 @@ public static class DependencyInjection
         return services;
     }
 
-    public static IServiceCollection AddAppOutputCaching(this IServiceCollection services)
-    {
-        services.AddOutputCache(options =>
-        {
-            options.SizeLimit = 100 * 1024 * 1024; // 100 mb
-            options.AddBasePolicy(policy =>
-                policy.Expire(TimeSpan.FromSeconds(60)));
-        });
+    //public static IServiceCollection AddAppOutputCaching(this IServiceCollection services)
+    //{
+    //    services.AddOutputCache(options =>
+    //    {
+    //        options.SizeLimit = 100 * 1024 * 1024; // 100 mb
+    //        options.AddBasePolicy(policy =>
+    //            policy.Expire(TimeSpan.FromSeconds(60)));
+    //    });
 
-        return services;
-    }
+    //    return services;
+    //}
 
     public static IServiceCollection AddAppOpenTelemetry(this IServiceCollection services)
     {
@@ -159,15 +163,15 @@ public static class DependencyInjection
     {
         services.AddRateLimiter(options =>
         {
-            options.AddSlidingWindowLimiter("SlidingWindow", limiterOptions =>
+            options.AddPolicy("SlidingWindow", httpContext =>
+            RateLimitPartition.GetSlidingWindowLimiter(
+            httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+             _ => new SlidingWindowRateLimiterOptions
             {
-                limiterOptions.PermitLimit = 100;
-                limiterOptions.Window = TimeSpan.FromMinutes(1);
-                limiterOptions.SegmentsPerWindow = 6;
-                limiterOptions.QueueLimit = 10;
-                limiterOptions.QueueProcessingOrder = QueueProcessingOrder.OldestFirst;
-                limiterOptions.AutoReplenishment = true;
-            });
+                 Window = TimeSpan.FromMinutes(1),
+                 PermitLimit = 100,
+                 SegmentsPerWindow = 6
+            }));
 
             options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
         });
@@ -175,8 +179,26 @@ public static class DependencyInjection
         return services;
     }
 
+    public static IServiceCollection AddConfiguredCors(this IServiceCollection services, IConfiguration configuration)
+    {
+        var appSettings = configuration.GetSection("ClinicSettings").Get<ClinicSettings>()!;
+
+        services.AddCors(options => options.AddPolicy(
+            appSettings.CorsPolicyName,
+            policy => policy
+                .WithOrigins(appSettings.AllowedOrigins!)
+                .AllowAnyHeader()
+                .AllowAnyMethod()
+                .AllowCredentials()));
+
+        return services;
+    }
+
     public static IApplicationBuilder UseCoreMiddlewares(this IApplicationBuilder app, IConfiguration configuration)
     {
+
+        app.UseMiddleware<RequestLogContextMiddleware>();
+
         // 1. Exception handling should be FIRST to catch all errors
         app.UseExceptionHandler();
 
@@ -190,7 +212,7 @@ public static class DependencyInjection
         app.UseSerilogRequestLogging();
 
         // 5. CORS (before authentication/authorization)
-        app.UseCors(configuration["AppSettings:CorsPolicyName"]!);
+        app.UseCors(configuration["ClinicSettings:CorsPolicyName"]!);
 
         // 6. Rate limiting (before authentication to protect auth endpoints)
         app.UseRateLimiter();
@@ -202,7 +224,7 @@ public static class DependencyInjection
         app.UseAuthorization();
 
         // 9. Output caching (after auth to cache based on user context)
-        app.UseOutputCache();
+        //app.UseOutputCache();
 
         return app;
     }

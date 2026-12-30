@@ -14,6 +14,8 @@ public sealed class ClinicSettings
     public TimeOnly SessionEndTime { get; init; }
     [Range(1, 50)] public int NotifyWhenPatientsAhead { get; init; }
     [Required] public DayOfWeek? WeeklyHoliday { get; init; }
+    public string CorsPolicyName { get; set; } = default!;
+    public string[] AllowedOrigins { get; set; } = default!;
 
     public ClinicRules ToRules() => 
         new(

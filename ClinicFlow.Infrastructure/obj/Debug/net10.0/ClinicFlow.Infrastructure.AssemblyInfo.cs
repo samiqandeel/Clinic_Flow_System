@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ClinicFlow.Infrastructure")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ed11eb2d818902d25084681707544fa013a16668")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+26b52f235b2da4111699cc011025f78c105aad80")]
 [assembly: System.Reflection.AssemblyProductAttribute("ClinicFlow.Infrastructure")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ClinicFlow.Infrastructure")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
