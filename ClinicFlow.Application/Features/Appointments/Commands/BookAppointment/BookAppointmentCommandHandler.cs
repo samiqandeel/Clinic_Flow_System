@@ -53,7 +53,7 @@ public class BookAppointmentCommandHandler(
 
         if (patient is null)
         {
-            var createPatientResult = Patiant.Create(Guid.NewGuid(), command.PatientName.Trim(), phone);
+            var createPatientResult = Patient.Create(Guid.NewGuid(), command.PatientName.Trim(), phone);
 
             if (createPatientResult.IsError)
             {

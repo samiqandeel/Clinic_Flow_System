@@ -41,7 +41,7 @@ public class CreatePatiantCommandHandler(
 
 
 
-        var createPatiantResult = Patiant.Create(
+        var createPatiantResult = Patient.Create(
             Guid.NewGuid(),
             command.Name.Trim(),
             command.PhoneNumber.Trim());

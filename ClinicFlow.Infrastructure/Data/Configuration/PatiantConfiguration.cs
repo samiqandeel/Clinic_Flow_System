@@ -5,9 +5,9 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace ClinicFlow.Infrastructure.Data.Configuration;
 
-public sealed class PatiantConfiguration : IEntityTypeConfiguration<Patiant>
+public sealed class PatiantConfiguration : IEntityTypeConfiguration<Patient>
 {
-    public void Configure(EntityTypeBuilder<Patiant> builder)
+    public void Configure(EntityTypeBuilder<Patient> builder)
     {
         builder.ToTable("Patiants");
 

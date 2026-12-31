@@ -19,7 +19,7 @@ namespace ClinicFlow.domain.Appointments
         public bool ApproachingNotified { get; private set; }
 
 
-        public Patiant Patient { get; private set; } = null!;
+        public Patient Patient { get; private set; } = null!;
         public Clinic Clinic { get; private set; } = null!;
 
         private Appointment() { }

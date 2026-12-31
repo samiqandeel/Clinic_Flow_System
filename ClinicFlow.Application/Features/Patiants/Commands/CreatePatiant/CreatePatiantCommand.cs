@@ -1,4 +1,5 @@
-﻿using ClinicFlow.Application.Features.Patiants.Dtos;
+﻿using ClinicFlow.Application.Common.Interfaces;
+using ClinicFlow.Application.Features.Patiants.Dtos;
 using ClinicFlow.domain.Common.Results;
 
 using MediatR;
@@ -9,4 +10,4 @@ public sealed record CreatePatiantCommand(
     string Name,
     string PhoneNumber
 
-) : IRequest<Result<PatiantDto>>;
+) : IRequest<Result<PatiantDto>> , ISensitiveRequest;

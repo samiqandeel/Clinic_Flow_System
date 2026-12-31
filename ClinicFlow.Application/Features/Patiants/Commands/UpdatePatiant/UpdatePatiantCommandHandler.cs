@@ -1,3 +1,4 @@
+
 using ClinicFlow.Application.Common.Errors;
 using ClinicFlow.Application.Common.Interfaces;
 using ClinicFlow.domain.Common.Results;
@@ -28,13 +29,20 @@ public class UpdatePatiantCommandHandler(
 
         if (patiant is null)
         {
-            _logger.LogWarning("Patiant {PatiantId} not found for update.", command.PatiantId   );
+            _logger.LogWarning("Patiant {PatiantId} not found for update.", command.PatiantId);
 
             return ApplicationErrors.PatientNotFound;
         }
 
+        var phoneTaken = await _context.Patiants.AnyAsync(
+            p => p.PhoneNumber == command.PhoneNumber && p.Id != command.PatiantId, ct);
 
-        var updateCustomerResult = patiant.Update(command.Name, command.PhoneNumber);
+        if (phoneTaken)
+        {
+            return ApplicationErrors.PatientPhoneNumberAlreadyExists;
+        }
+
+        var updateCustomerResult = patiant.Update(command.Name.Trim(), command.PhoneNumber);
 
         if (updateCustomerResult.IsError)
         {

@@ -3,6 +3,7 @@ using ClinicFlow.domain.Appointments.Events;
 using ClinicFlow.domain.Common;
 using ClinicFlow.domain.Common.Constants;
 using ClinicFlow.domain.Common.Results;
+using static System.Collections.Specialized.BitVector32;
 
 namespace ClinicFlow.domain.Clinics
 {
@@ -38,7 +39,9 @@ namespace ClinicFlow.domain.Clinics
             if (ofThisClinic.Any(s => s.Date == date)) return ClinicSessionErrors.AlreadyStartedForDate;
             if (ofThisClinic.Any(s => s.State == SessionState.Open)) return ClinicSessionErrors.PreviousSessionStillOpen;
 
-            return new ClinicSession(id, clinic.Id, date);
+            var session = new ClinicSession(id, clinic.Id, date);
+            session.AddDomainEvent(new AppointmentCollectionModified());
+            return session;
         }
 
         public Result<CallNextResult> CallNext(
@@ -97,6 +100,8 @@ namespace ClinicFlow.domain.Clinics
             }
 
             State = SessionState.Closed;
+           AddDomainEvent(new AppointmentCollectionModified());
+
             return Result.Updated;
         }
 

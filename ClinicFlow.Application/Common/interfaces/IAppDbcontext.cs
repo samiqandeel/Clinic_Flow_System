@@ -10,7 +10,7 @@ namespace ClinicFlow.Application.Common.Interfaces
     public interface IAppDbcontext
     {
         public DbSet<Appointment> Appointments { get; }
-        public DbSet<Patiant> Patiants { get; }
+        public DbSet<Patient> Patiants { get; }
         public DbSet<Clinic> Clinics { get; }
         public DbSet<Employee> Employees { get; }
         public DbSet<RefreshToken> RefreshTokens { get; }

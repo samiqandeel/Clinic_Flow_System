@@ -22,7 +22,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options, IMediator medi
     private readonly IMediator _mediator = mediator;
 
     public DbSet<Appointment> Appointments => Set<Appointment>();
-    public DbSet<Patiant> Patiants => Set<Patiant>();
+    public DbSet<Patient> Patiants => Set<Patient>();
     public DbSet<Clinic> Clinics => Set<Clinic>();
     public DbSet<Employee> Employees => Set<Employee>();
     public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();

@@ -6,7 +6,7 @@ namespace ClinicFlow.Application.Features.Patiants.Mappers;
 
 public static class PatiantMapper
 {
-    public static PatiantDto ToDto(this Patiant entity)
+    public static PatiantDto ToDto(this Patient entity)
     {
         ArgumentNullException.ThrowIfNull(entity);
 
@@ -18,7 +18,7 @@ public static class PatiantMapper
         };
     }
 
-    public static List<PatiantDto> ToDtos(this IEnumerable<Patiant> entities)
+    public static List<PatiantDto> ToDtos(this IEnumerable<Patient> entities)
     {
         return [.. entities.Select(e => e.ToDto())];
     }

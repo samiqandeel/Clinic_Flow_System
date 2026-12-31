@@ -1,4 +1,5 @@
-﻿using ClinicFlow.domain.Common.Results;
+﻿using ClinicFlow.Application.Common.Interfaces;
+using ClinicFlow.domain.Common.Results;
 
 using MediatR;
 
@@ -9,4 +10,4 @@ public sealed record UpdatePatiantCommand(
     string Name,
     string PhoneNumber
 
-) : IRequest<Result<Updated>>;
+) : IRequest<Result<Updated>> , ISensitiveRequest;

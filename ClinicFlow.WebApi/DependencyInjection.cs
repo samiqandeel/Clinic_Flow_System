@@ -37,8 +37,7 @@ public static class DependencyInjection
                 .AddAppRateLimiting()
                 //.AddAppOutputCaching()
                 .AddAppOpenTelemetry()
-                .AddConfiguredCors(configuration)
-                .AddSignalR();
+                .AddConfiguredCors(configuration);
 
         return services;
     }
@@ -139,7 +138,7 @@ public static class DependencyInjection
     public static IServiceCollection AddAppOpenTelemetry(this IServiceCollection services)
     {
         services.AddOpenTelemetry()
-        .ConfigureResource(res => res.AddService("overservice"))
+        .ConfigureResource(res => res.AddService("ClinicFlow"))
         .WithTracing(tracing =>
         {
             tracing.AddAspNetCoreInstrumentation().

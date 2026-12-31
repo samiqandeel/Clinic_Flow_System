@@ -8,11 +8,8 @@ using Serilog.Events;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Host.UseSerilog((context, config) => config
-    .ReadFrom.Configuration(context.Configuration)
-    .MinimumLevel.Override("Microsoft.AspNetCore", LogEventLevel.Warning)
-    .Enrich.FromLogContext()
-    .WriteTo.Console());
+builder.Host.UseSerilog((context, config) =>
+    config.ReadFrom.Configuration(context.Configuration));
 
 builder.Services
     .AddPresentation(builder.Configuration)
@@ -28,7 +25,7 @@ if (app.Environment.IsDevelopment())
 
     app.UseSwaggerUI(options =>
     {
-        options.SwaggerEndpoint("/openapi/v1.json", "MechanicShop API V1");
+        options.SwaggerEndpoint("/openapi/v1.json", "ClinicFlow API V1");
 
         options.EnableDeepLinking();
         options.DisplayRequestDuration();
@@ -47,8 +44,6 @@ else
 
 
 app.UseCoreMiddlewares(builder.Configuration);
-
-app.UseAntiforgery();
 
 
 app.MapControllers().RequireRateLimiting("SlidingWindow");

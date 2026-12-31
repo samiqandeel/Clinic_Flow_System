@@ -8,16 +8,16 @@ using System.Text.RegularExpressions;
 
 namespace ClinicFlow.domain.Patiants
 {
-    public sealed class Patiant : AuditableEntity
+    public sealed class Patient : AuditableEntity
     {
         public string? Name { get; private set; }
         public string? PhoneNumber { get; private set; }
 
 
-        private Patiant()
+        private Patient()
         { }
 
-        private Patiant(Guid id, string name, string phoneNumber)
+        private Patient(Guid id, string name, string phoneNumber)
             : base(id)
         {
             Name = name;
@@ -25,7 +25,7 @@ namespace ClinicFlow.domain.Patiants
           
         }
 
-        public static Result<Patiant> Create(Guid id, string name, string phoneNumber)
+        public static Result<Patient> Create(Guid id, string name, string phoneNumber)
         {
             if (string.IsNullOrWhiteSpace(name))
             {
@@ -38,7 +38,7 @@ namespace ClinicFlow.domain.Patiants
             }
 
 
-            return new Patiant(id, name, phoneNumber);
+            return new Patient(id, name, phoneNumber);
         }
 
         public Result<Updated> Update(string name, string phoneNumber)
