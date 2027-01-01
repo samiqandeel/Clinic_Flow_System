@@ -8,6 +8,7 @@ using Serilog.Events;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// use serilog
 builder.Host.UseSerilog((context, config) =>
     config.ReadFrom.Configuration(context.Configuration));
 

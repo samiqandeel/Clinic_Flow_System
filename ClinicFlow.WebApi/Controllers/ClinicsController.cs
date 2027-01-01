@@ -6,6 +6,7 @@ using ClinicFlow.Application.Features.Clinics.Commands.UpdateClinic;
 using ClinicFlow.Application.Features.Clinics.Dtos;
 using ClinicFlow.Application.Features.Clinics.Queries.GetClinicById;
 using ClinicFlow.Application.Features.Clinics.Queries.GetClinics;
+using ClinicFlow.Application.Features.Clinics.Queries.GetMyClinics;
 using ClinicFlow.domain.Identity;
 using ClinicFlow.WebApi.Requests.Clinics;
 
@@ -53,6 +54,19 @@ public sealed class ClinicsController(ISender sender) : ApiController
         return result.Match(
             response => Ok(response),
             ToProblem);
+    }
+
+    [HttpGet("mine")]
+    [Authorize]
+    [EndpointSummary("Retrieves the current staff member's clinics.")]
+    [EndpointDescription("returns the clinics associated with the currently authenticated staff member.")]
+    [EndpointName("GetMyClinics")]
+    [ProducesResponseType(typeof(List<ClinicDto>), StatusCodes.Status200OK)]
+    public async Task<IActionResult> GetMyClinics(CancellationToken ct)
+    {
+        var result = await sender.Send(new GetMyClinicsQuery(), ct);
+
+        return result.Match(response => Ok(response), ToProblem);
     }
 
     [HttpPost]
